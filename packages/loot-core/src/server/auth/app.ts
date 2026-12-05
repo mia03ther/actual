@@ -132,9 +132,9 @@ async function getLoginMethods() {
     if (!serverConfig) {
       throw new Error('No sync server configured.');
     }
-    res = await fetch(serverConfig.SIGNUP_SERVER + '/login-methods').then(res =>
-      res.json(),
-    );
+    res = await fetch(serverConfig.SIGNUP_SERVER + '/login-methods', {
+      signal: AbortSignal.timeout(10_000),
+    }).then(res => res.json());
   } catch (err) {
     if (err instanceof PostError) {
       return {
